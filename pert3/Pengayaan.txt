@@ -8,3 +8,10 @@ Setelah menyelesaikan kode, jawab pertanyaan berikut:
 5. Mengapa kita perlu menggunakan Inheritance? Apa keuntungan utamanya dibandingkan membuat dua class yang terpisah sama sekali (misal class Karyawan dan class Manajer dibuat terpisah tanpa hubungan)?
 
 Jawaban:
+1. digunakan untuk mewarisi (inherit) fitur dari sebuah class lain
+2. perbedaannya adalah Method Overloading terjadi di dalam satu class yang sama di mana nama methodnya sama tetapi daftar parameternya (jumlah atau tipe data) wajib berbeda, sedangkan Method Overriding
+terjadi dalam hubungan pewarisan (Superclass dan Subclass) di mana nama method dan parameternya harus sama persis, namun body method diubah untuk menyesuaikan kebutuhan spesifik Subclass.
+3. memanggil constructor superclass, menginisialisasi bagian dari objek yang harus diatur oleh superclass, menghindari duplikat kode
+4. Subclass Manajer tidak bisa mengakses langsung variabel tersebut. Akibatnya, kode seperti ini akan error
+5. Inheritance memberikan hubungan "is-a" dan itu memberikan keuntungan seperti menghindari duplikasi kode, lebih mudah dipelihara dan dikembangkan,
+struktur program lebih rapi dan logis, dan fitur reuse yang kuat

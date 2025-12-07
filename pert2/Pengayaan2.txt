@@ -8,3 +8,7 @@ Jelaskan konsep encapsulation dan bagaimana method dapat membantu melindungi dat
 Mengapa constructor tidak memiliki return type, bahkan tidak menggunakan kata kunci void?
 
 Jawaban
+1. contruktor overloading adalah kondisi ketika sebuah class memiliki lebih dari satu constructor, tetapi dengan parameter yang berbeda.
+2. java membedakannya berdasarkan jumlah parameter, tipe parameter, urutan parameter
+3. -jika akses langsng tidak aman karena nilai bisa diubah sembaranganlalu tidak bisa melakukan validasi(misal harga tidak boleh negatif)
+-menggunakan setter lebih aman karena kita bisa menambahkan aturan, jadi setter memungkinkan validasi data, logika tambahan, perlindungan dari nilai tak masuk akal

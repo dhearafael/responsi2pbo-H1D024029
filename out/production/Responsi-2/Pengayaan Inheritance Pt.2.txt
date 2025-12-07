@@ -1,0 +1,34 @@
+[PERTANYAAN PENGAYAAN]
+
+1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
+
+2. Apa tujuan memanggil super.tampilkanInfo() saat melakukan overriding method di subclass?
+
+3. Berikan contoh kondisi di mana pemanggilan super.method() sangat penting dalam pewarisan.
+
+4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
+
+5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+Jawab:
+1. Karena Member adalah turunan dari Customer, sehingga seluruh atribut Customer (nama, ID, totalBelanja) harus diinisialisasi terlebih dahulu oleh constructor Customer.
+Java mewajibkan pemanggilam constructor parent (super) agar Atribut parent dibuat dan disiapkan terlebih dahulu sebelum atribut anak,
+Menghindari duplikasi kode (tidak perlu menulis ulang logika inisialisasi Customer di Member), Memastikan pewarisan berjalan konsisten dan benar.
+2. Tujuannya adalah menggunakan kembali perilaku parent sebelum menambahkan perilaku tambahan pada subclass.
+3. Saat subclass memperluas perilaku method parent
+
+   Misal class Mobil punya method hidupkanMesin():
+   void hidupkanMesin() {
+       System.out.println("Mesin dinyalakan...");
+   }
+    Subclass MobilSport ingin menambah suara turbo:
+    @Override
+    void hidupkanMesin() {
+        super.hidupkanMesin(); // wajib dipanggil agar mesin dasar tetap nyala
+        System.out.println("Mode Turbo aktif!");
+    }
+
+    Kalau super tidak dipanggil Mesin dasar tidak akan menyala, hanya turbo saja ini tidak logis.
+4. Jika parent dan child kebetulan memiliki atribut dengan nama sama, maka:
+   super.namaAtribut → merujuk pada variabel milik parent
+   this.namaAtribut → merujuk pada variabel milik subclass
+5. Karena inheritance memberikan beberapa keuntungan yaitu reusable code, mudah dikembangkan, struktur lebih jelas dan terorganisir, polimorfisme(Objek Member bisa diperlakukan sebagai Customer)

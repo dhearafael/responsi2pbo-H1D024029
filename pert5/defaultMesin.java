@@ -1,22 +1,27 @@
 class defaultMesin {
-    // Variabel umum mesin (namaMesin, tenagaHP)
+
+    // Variabel umum mesin
+    String namaMesin;
+    int tenagaHP;
 
     // Constructor
     defaultMesin(String nama, int hp) {
-
+        this.namaMesin = nama;
+        this.tenagaHP = hp;
     }
 
+    // Method tampilInfo default
     void tampilInfo() {
-        // Tampilkan info dasar mesin
+        System.out.println("Mesin: " + namaMesin + " | Tenaga: " + tenagaHP + " HP");
     }
 
+    // Performa dasar (bisa dioverride di subclass)
     double nilaiPerforma() {
-        // Hitung performa dasar
-        return 0.0;
+        return tenagaHP * 1.0;   // default performa = hp × 1
     }
 
+    // Kategori default
     String kategoriMesin() {
-        // Kategori default
-        return "";
+        return "Mesin Umum";
     }
 }

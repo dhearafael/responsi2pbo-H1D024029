@@ -1,0 +1,25 @@
+﻿SOAL PENGAYAAN (Refleksi Polimorfisme)
+Jawablah pertanyaan berikut:
+1. Apa yang dimaksud dengan polimorfisme dalam OOP? Jelaskan bagaimana metode override bekerja.
+2. Mengapa array bertipe DefaultMesin dapat menyimpan objek MesinMotor dan MesinTraktor?
+3. Apa perbedaan override dan overload?
+4. Apa keuntungan menggunakan polimorfisme dalam sistem inventaris seperti contoh di atas?
+5. Bagaimana cara kerja dynamic dispatch pada Java saat memanggil method override?
+Jawab:
+1. Polimorfisme adalah kemampuan objek untuk merespons pemanggilan method dengan cara yang berbeda meskipun menggunakan nama method yang sama.
+Dalam OOP, khususnya Java, polimorfisme terjadi ketika: Parent class memiliki method, Subclass meng-override method tersebut, Pemanggilan method dilakukan melalui referensi parent, tetapi menjalankan versi milik subclass.
+2. Karena MesinMotor dan MesinTraktor adalah turunan dari DefaultMesin (extends DefaultMesin). Ini disebut upcasting, yang aman karena semua subclass mewarisi atribut dan metode dari parent.
+3. Override adalah proses ketika sebuah subclass membuat ulang (mengubah) method yang sudah ada di parent class dengan nama, parameter, dan return type yang sama. Override digunakan untuk memberi perilaku baru yang spesifik pada subclass. Override terjadi saat runtime.
+   Contoh override:
+   Subclass membuat versi baru tampilInfo() yang berbeda dari parent.
+
+   Overload adalah ketika satu class memiliki beberapa method dengan nama yang sama, tetapi parameter berbeda (jumlah, tipe, atau urutan berbeda). Overload terjadi dalam class yang sama dan dipilih saat compile-time.
+   Contoh overload:
+   hitung(int a) dan hitung(double a, double b) dalam satu class yang sama.
+4. Kode lebih fleksibel, mudah diperluas, mengurangi kode duplikat, lebih rapi dan mengikuti prinsip OOP
+5. Dynamic dispatch adalah mekanisme Java menentukan method mana yang dipanggil saat runtime, bukan compile-time.
+Cara kerjanya :
+    -Java melihat tipe objek sebenarnya, bukan tipe referensinya.
+    -JVM mencari method override di subclass terlebih dahulu.
+    -Jika ditemukan, method subclass dijalankan.
+    -Jika tidak ada, maka Java naik ke parent class.

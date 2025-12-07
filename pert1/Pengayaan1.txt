@@ -7,3 +7,24 @@ Apa yang terjadi jika kita mencoba mengubah nilai suatu konstanta setelah objek 
 Bagaimana cara mendefinisikan konstanta dalam bahasa Java?
 
 Jawaban
+1. -function ketika dipanggil akan mengembalikan suatu nilai, sesuai tipe data yang dideklarasikan
+-procedure : melakukan tugas misalnya menampilkan data, memanipulasi data, mengubah state. Tapi tidak mengembalikan
+nilai ke pemanggil
+2. -mempermudah pemahaman dan pemeliharaan kode
+-mengurangi duplikasi nilai tetap
+-potensi optimasi/performa
+3. Yang terjadi Di Java, jika mendeklarasikan variabel sebagai final, maka setelah nilai diinisialisasi biasanya
+saat deklarasi atau di konstruktor tidak bisa mengubahnya lagi. Kompiler akan menghasilkan error jika mencoba men-assign
+nilai baru
+    Contoh : class Contoh {
+                 final int MY_CONST = 10;
+                 // …
+                 void ubah() {
+                     MY_CONST = 20; // <-- error compile-time: cannot assign a value to final variable MY_CONST
+                 }
+             }
+4. Menggunakan keyword final.
+public class MyClass {
+    public static final double PI = 3.14159;
+    public static final int MAX_USERS = 100;
+}

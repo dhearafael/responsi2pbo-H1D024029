@@ -6,3 +6,28 @@ Setelah menyelesaikan kode, jawab pertanyaan berikut:
 3. Apa tujuan penggunaan keyword "implements" pada sebuah class?
 4. Apakah sebuah class dapat mengimplementasikan lebih dari satu interface? Jelaskan dan berikan contoh sederhana.
 5. Jika sebuah class mengimplementasikan interface, apa yang terjadi jika class tersebut tidak mengimplementasikan semua method dari interface tersebut?
+Jawab :
+1. Interface hanya berisi aturan berupa method tanpa isi (kontrak), sedangkan class biasa berisi atribut dan method lengkap dengan implementasinya serta bisa dibuat objek.
+2. Karena interface digunakan sebagai kontrak yang harus ditaati oleh class yang mengimplementasikannya. Interface hanya mendefinisikan apa yang harus ada, bukan bagaimana caranya dilakukan.
+Tujuannya untuk membuat standar yang sama bagi beberapa class, memisahkan definisi dan implementasi, mempermudah polymorphism.
+3. implements digunakan untuk menyatakan bahwa: Class tersebut berkomitmen untuk menyediakan implementasi dari semua method yang ada di dalam interface.
+4. Ya, class dapat mengimplementasikan lebih dari satu interface
+contoh :
+    interface A {
+        void methodA();
+    }
+
+    interface B {
+        void methodB();
+    }
+
+    class MyClass implements A, B {
+        public void methodA() {
+            System.out.println("A dijalankan");
+        }
+        public void methodB() {
+            System.out.println("B dijalankan");
+        }
+    }
+Class MyClass wajib mengisi semua method dari interface A dan B.
+5. Class tersebut akan error karena dianggap belum memenuhi kontrak interface, kecuali jika class itu dibuat sebagai abstract sehingga implementasinya boleh dilanjutkan oleh class turunannya.

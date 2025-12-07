@@ -1,30 +1,80 @@
 class analisisMesin {
     public static void main(String[] args) {
 
-        // Buat array untuk menyimpan berbagai jenis mesin
+        // Buat array berisi berbagai jenis mesin
+        defaultMesin[] daftarMesin = new defaultMesin[5];
 
-        // Isi array dengan objek mesinMotor
+        // Isi dengan objek mesinMotor
+        daftarMesin[0] = new mesinMotor("MotorSport X", 150, "Sport");
+        daftarMesin[1] = new mesinMotor("MotoCity Z", 125, "Matic");
 
-        // Isi array dengan objek mesinTraktor
+        // Isi dengan objek mesinTraktor
+        daftarMesin[2] = new mesinTraktor("Traktor MaxPro", 250, 500);
 
-        // Isi array dengan objek mesinTraktorListrik
+        // Isi dengan objek mesinTraktorListrik
+        daftarMesin[3] = new mesinTraktorListrik("TrakVolt R1", 200, 450, 80);
+        daftarMesin[4] = new mesinTraktorListrik("EcoTrak S", 180, 400, 95);
 
         System.out.println("=== DATA MESIN MEGATECH ===");
 
-        // Loop untuk menampilkan info masing-masing mesin
+        // Loop tampilkan info masing-masing mesin
+        for (defaultMesin m : daftarMesin) {
+            m.tampilInfo();
+            System.out.println("----------------------------");
+        }
 
-        // Loop untuk menampilkan kategori dan performa
+        System.out.println("\n=== KATEGORI & PERFORMA MESIN ===");
 
-        System.out.println("=== SUARA MESIN ===");
+        // Loop kategori + performa
+        for (defaultMesin m : daftarMesin) {
+            System.out.println("Mesin: " + m.namaMesin +
+                    " | Kategori: " + m.kategoriMesin() +
+                    " | Performa: " + m.nilaiPerforma());
+        }
 
-        // Loop untuk menghasilkan suara tiap mesin (instanceof)
+        System.out.println("\n=== SUARA MESIN ===");
+
+        // Loop menghasilkan suara mesin (instanceof)
+        for (defaultMesin m : daftarMesin) {
+            System.out.print(m.namaMesin + " -> ");
+
+            if (m instanceof mesinMotor) {
+                ((mesinMotor) m).suaraMesin();
+
+            } else if (m instanceof mesinTraktorListrik) {
+                ((mesinTraktorListrik) m).suaraMesin();
+
+            } else if (m instanceof mesinTraktor) {
+                ((mesinTraktor) m).suaraMesin();
+
+            } else {
+                System.out.println("Mesin tidak memiliki suara khusus.");
+            }
+        }
 
         System.out.println("\n=== MESIN PERFORMA TERTINGGI ===");
 
-        // Logika menemukan mesin dengan performa tertinggi
+        // Cari mesin dengan performa tertinggi
+        defaultMesin maxMesin = daftarMesin[0];
+        for (defaultMesin m : daftarMesin) {
+            if (m.nilaiPerforma() > maxMesin.nilaiPerforma()) {
+                maxMesin = m;
+            }
+        }
+
+        System.out.println("Mesin Terkuat: " + maxMesin.namaMesin +
+                " | Performa: " + maxMesin.nilaiPerforma());
 
         System.out.println("\n=== TOP 3 MESIN TERBAIK ===");
 
-        // Logika sorting 3 performa tertinggi
+        // Sorting berdasarkan performa (descending)
+        java.util.Arrays.sort(daftarMesin, (a, b) ->
+                Double.compare(b.nilaiPerforma(), a.nilaiPerforma())
+        );
+
+        for (int i = 0; i < 3; i++) {
+            System.out.println((i + 1) + ". " + daftarMesin[i].namaMesin +
+                    " | Performa: " + daftarMesin[i].nilaiPerforma());
+        }
     }
 }

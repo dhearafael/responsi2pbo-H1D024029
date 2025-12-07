@@ -1,27 +1,36 @@
 class mesinMotor extends defaultMesin {
-    // Variabel khusus mesin motor (tipeMotor)
+
+    // Variabel khusus mesin motor
+    String tipeMotor;
 
     // Constructor
     mesinMotor(String nama, int hp, String tipe) {
-        super(nama, hp);
+        super(nama, hp);      // panggil constructor parent
+        this.tipeMotor = tipe;
     }
 
     @Override
     void tampilInfo() {
-        // Override info mesin motor
+        System.out.println(
+                "Mesin Motor " + namaMesin +
+                        " | Tipe: " + tipeMotor +
+                        " | Tenaga: " + tenagaHP + " HP"
+        );
     }
 
     @Override
     double nilaiPerforma() {
-        // Override performa mesin motor
+        // Rumus performa mesin motor:
+        // performa = tenagaHP × 1.2
+        return tenagaHP * 1.2;
     }
 
     @Override
     String kategoriMesin() {
-        // Override kategori
+        return "Mesin Motor";
     }
 
     void suaraMesin() {
-        // Suara mesin motor
+        System.out.println("Brummm! Mesin motor menyala!");
     }
 }
